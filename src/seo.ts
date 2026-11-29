@@ -1,4 +1,13 @@
-import { CONTACT, faqs, homeServices, projects, services } from './data'
+import {
+  CONTACT,
+  carpentryExtras,
+  carpentryFaqs,
+  carpentryServices,
+  faqs,
+  homeServices,
+  projects,
+  services,
+} from './data'
 
 export const SITE_URL = 'https://www.sp-interior.in'
 export const BUSINESS_NAME = 'SP Interior Design and Studio'
@@ -36,9 +45,44 @@ export const AREAS = [
   'Sangareddy',
 ]
 
+/** Search terms for the carpenter works page: general, by service, and by area. */
+export const CARPENTER_KEYWORDS = [
+  'carpenter works Hyderabad',
+  'carpenter work Hyderabad',
+  'carpenter services Hyderabad',
+  'carpenter in Hyderabad',
+  'best carpenter in Hyderabad',
+  'carpenter near me',
+  'carpenter contractor Hyderabad',
+  'home carpenter Hyderabad',
+  'wood work Hyderabad',
+  'woodwork contractor Hyderabad',
+  'furniture carpenter Hyderabad',
+  'custom furniture Hyderabad',
+  'furniture making Hyderabad',
+  'furniture repair Hyderabad',
+  'modular kitchen carpenter Hyderabad',
+  'modular kitchen Hyderabad',
+  'wardrobe carpenter Hyderabad',
+  'wardrobe installation Hyderabad',
+  'sliding wardrobe Hyderabad',
+  'TV unit carpenter Hyderabad',
+  'pooja unit carpenter Hyderabad',
+  'wooden doors Hyderabad',
+  'door repair Hyderabad',
+  'bed making carpenter Hyderabad',
+  'cot making Hyderabad',
+  'wall panelling Hyderabad',
+  'office furniture carpenter Hyderabad',
+  'interior carpenter Hyderabad',
+  'SP Interior carpenter',
+  ...AREAS.map((a) => `carpenter in ${a}`),
+]
+
 export interface Seo {
   title: string
   description: string
+  keywords?: string
   path: string
   image?: string
   noindex?: boolean
@@ -111,7 +155,15 @@ const website = {
   publisher: { '@id': BUSINESS_ID },
 }
 
-export const ROUTES = ['/', '/services', '/projects', '/process', '/contact', ...projects.map((p) => `/projects/${p.id}`)]
+export const ROUTES = [
+  '/',
+  '/services',
+  '/carpenter-works',
+  '/projects',
+  '/process',
+  '/contact',
+  ...projects.map((p) => `/projects/${p.id}`),
+]
 
 /** Photos shown on each page, listed in the image sitemap so they can appear in Google Images. */
 export function pageImages(pathname: string): string[] {
@@ -126,6 +178,7 @@ export function pageImages(pathname: string): string[] {
       ...projects.slice(0, 5).map((p) => p.images[0]),
     ],
     '/services': ['/images/kitchen-1.webp', ...services.map((s) => s.image), '/images/bath-2.webp'],
+    '/carpenter-works': ['/images/site-8.webp', '/images/site-2.webp', ...carpentryServices.map((s) => s.image)],
     '/projects': ['/images/penthouse-1.webp', ...projects.map((p) => p.images[0])],
     '/process': ['/images/office-1.webp'],
     '/contact': ['/images/villa-1.webp'],
@@ -168,6 +221,51 @@ export function getSeo(pathname: string): Seo {
                 areaServed: { '@type': 'City', name: 'Hyderabad' },
                 provider: { '@id': BUSINESS_ID },
               },
+            })),
+          },
+        ],
+      }
+    case '/carpenter-works':
+      return {
+        path,
+        title: 'Carpenter Works in Hyderabad | Carpenter Services | SP Interior',
+        description:
+          'Professional carpenter works in Hyderabad. Furniture making, modular kitchens, wardrobes, wooden doors, repairs and home woodwork by SP Interior Design & Studio.',
+        keywords: CARPENTER_KEYWORDS.join(', '),
+        image: '/images/site-7.webp',
+        jsonLd: [
+          crumbs([['Carpenter Works', '/carpenter-works']]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            '@id': `${SITE_URL}/carpenter-works#service`,
+            name: 'Carpenter Works in Hyderabad',
+            serviceType: 'Carpentry',
+            description:
+              'Custom furniture making, modular kitchen carpentry, wardrobe installation, wooden doors and windows, furniture repair and home woodwork.',
+            url: `${SITE_URL}/carpenter-works`,
+            image: carpentryServices.map((s) => SITE_URL + s.image),
+            provider: { '@id': BUSINESS_ID },
+            areaServed: [
+              { '@type': 'City', name: 'Hyderabad' },
+              ...AREAS.map((name) => ({ '@type': 'Place', name: `${name}, Hyderabad` })),
+            ],
+            hasOfferCatalog: {
+              '@type': 'OfferCatalog',
+              name: 'Carpenter works',
+              itemListElement: [...carpentryServices, ...carpentryExtras].map((s) => ({
+                '@type': 'Offer',
+                itemOffered: { '@type': 'Service', name: s.title, description: s.text },
+              })),
+            },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: carpentryFaqs.map((f) => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: { '@type': 'Answer', text: f.a },
             })),
           },
         ],
@@ -245,6 +343,7 @@ export function headTags(seo: Seo): string {
   const tags = [
     `<title data-seo>${esc(seo.title)}</title>`,
     `<meta data-seo name="description" content="${esc(seo.description)}" />`,
+    seo.keywords ? `<meta data-seo name="keywords" content="${esc(seo.keywords)}" />` : '',
     seo.noindex
       ? `<meta data-seo name="robots" content="noindex, follow" />`
       : `<meta data-seo name="robots" content="index, follow, max-image-preview:large" />`,

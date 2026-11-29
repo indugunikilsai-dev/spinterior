@@ -150,9 +150,15 @@ export default function Services() {
                     </li>
                   ))}
                 </ul>
-                <a href={bookLink(s.title)} target="_blank" rel="noopener noreferrer" className="hs-card__book">
-                  Book this service <Icon name="arrow" size={16} />
-                </a>
+                {s.page ? (
+                  <Link to={s.page} className="hs-card__book">
+                    View carpenter works <Icon name="arrow" size={16} />
+                  </Link>
+                ) : (
+                  <a href={bookLink(s.title)} target="_blank" rel="noopener noreferrer" className="hs-card__book">
+                    Book this service <Icon name="arrow" size={16} />
+                  </a>
+                )}
               </article>
             ))}
           </div>

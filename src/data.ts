@@ -195,6 +195,7 @@ export const homeServices = [
   {
     title: 'Carpentry',
     icon: 'saw',
+    page: '/carpenter-works',
     text: 'Custom furniture, repairs and fittings by skilled carpenters.',
     tasks: ['Furniture making & repair', 'Door & window fixing', 'Shelves, beds & cots', 'Hinges, locks & handles'],
   },
@@ -297,9 +298,136 @@ export const process = [
   { step: '05', title: 'Handover', text: 'Final styling, deep cleaning and a walkthrough, backed by our warranty.' },
 ]
 
+/* ---------- carpenter work page (/carpenter-works) ---------- */
+
+export const carpentryServices = [
+  {
+    title: 'Custom Furniture Making',
+    image: '/images/site-7.webp',
+    alt: 'King-size storage bed with tufted headboard and side tables made by SP Interior carpenters',
+    text: 'Beds, sofas, dining tables, study tables and side units built to your room size, style and budget, not picked off a showroom floor.',
+    points: ['Storage beds & cots', 'Dining & study tables', 'Shoe racks & side units', 'Office & shop furniture'],
+  },
+  {
+    title: 'Modular Kitchen Carpentry',
+    image: '/images/site-0.webp',
+    alt: 'L-shaped modular kitchen in aqua and white gloss built by SP Interior',
+    text: 'Kitchen cabinets made with BWP plywood carcasses, soft-close hardware and finishes that handle heat, steam and daily use.',
+    points: ['L, U, parallel & island layouts', 'Tall units & pull-out baskets', 'Loft & overhead cabinets', 'Laminate, acrylic & PU finishes'],
+  },
+  {
+    title: 'Wardrobe Installation',
+    image: '/images/site-1.webp',
+    alt: 'Sage green sliding wardrobe with gold inlay lines installed by SP Interior',
+    text: 'Sliding, hinged and walk-in wardrobes with internals planned around what you store: hanging space, drawers, lockers and lofts.',
+    points: ['Sliding & hinged shutters', 'Walk-in closets', 'Dressing units & mirrors', 'Lofts & overhead storage'],
+  },
+  {
+    title: 'TV Units & Wall Panelling',
+    image: '/images/site-3.webp',
+    alt: 'TV unit with fluted wood panelling and lit display cabinet by SP Interior',
+    text: 'Feature walls, fluted panels and TV units with concealed wiring, display niches and built-in lighting.',
+    points: ['TV & entertainment units', 'Fluted & veneer panelling', 'Display & crockery units', 'Concealed cable management'],
+  },
+  {
+    title: 'Pooja Units & Partitions',
+    image: '/images/site-6.webp',
+    alt: 'Wooden pooja unit with cut-out Ganesha and bell designs by SP Interior',
+    text: 'Traditional pooja mandirs, CNC-cut jali designs and wooden partitions that divide a space without closing it off.',
+    points: ['Pooja mandirs & cabinets', 'CNC jali & cut-out designs', 'Wooden slat partitions', 'Living & dining dividers'],
+  },
+]
+
+export const carpentryExtras = [
+  {
+    title: 'Wooden Doors & Windows',
+    icon: 'window',
+    text: 'New main doors, flush doors and window frames, made and fitted to size.',
+    tasks: ['Main & bedroom doors', 'Flush & panel doors', 'Door & window frames', 'Door alignment & fixing'],
+  },
+  {
+    title: 'Furniture Repair',
+    icon: 'saw',
+    text: 'Broken, loose or worn furniture restored instead of replaced.',
+    tasks: ['Loose joints & legs', 'Drawer & channel repair', 'Shutter replacement', 'Termite-damaged wood'],
+  },
+  {
+    title: 'Hardware & Fittings',
+    icon: 'drill',
+    text: 'Quick fixes for the small things that stop working.',
+    tasks: ['Hinges & soft-close fittings', 'Locks & handles', 'Tower bolts & stoppers', 'Curtain rods & brackets'],
+  },
+  {
+    title: 'Shelves & Storage',
+    icon: 'wardrobe',
+    text: 'Wall shelves, book racks and under-stair storage that use every inch.',
+    tasks: ['Wall & floating shelves', 'Bookshelves & racks', 'Under-stair storage', 'Balcony & utility cabinets'],
+  },
+  {
+    title: 'Polish & Refinishing',
+    icon: 'brush',
+    text: 'Bring dull or scratched woodwork back to life.',
+    tasks: ['Melamine & PU polish', 'Duco paint finish', 'Laminate re-pasting', 'Scratch & stain repair'],
+  },
+  {
+    title: 'Study & Home Office',
+    icon: 'office',
+    text: 'Work-from-home desks and study units with storage built in.',
+    tasks: ['Study tables & desks', 'Computer tables', 'Bookshelf & desk combos', 'Wall-mounted folding desks'],
+  },
+  {
+    title: "Kids' Room Furniture",
+    icon: 'home',
+    text: 'Safe, sturdy furniture with rounded edges that grows with your child.',
+    tasks: ['Bunk & single beds', 'Study & storage units', 'Toy & book storage', 'Kids’ wardrobes'],
+  },
+  {
+    title: 'Commercial Woodwork',
+    icon: 'office',
+    text: 'Furniture and fit-outs for offices, shops, clinics and cafés.',
+    tasks: ['Workstations & cabins', 'Reception counters', 'Retail display units', 'Café & restaurant seating'],
+  },
+]
+
+export const carpentrySteps = [
+  { step: '01', title: 'Call or WhatsApp', text: 'Tell us what you need. Send photos if you have them, and we fix a site visit.' },
+  { step: '02', title: 'Site Visit & Measure', text: 'Our carpenter checks the space, takes exact measurements and shows material options.' },
+  { step: '03', title: 'Fixed Quote', text: 'An itemised quote with materials and timeline. The price is agreed before work starts.' },
+  { step: '04', title: 'Make & Install', text: 'Woodwork is made by our own team and installed neatly, with minimum disturbance.' },
+  { step: '05', title: 'Clean Handover', text: 'We check every shutter and fitting with you, clear the site and stand behind the work.' },
+]
+
+export const carpentryFaqs = [
+  {
+    q: 'What carpenter work does SP Interior do in Hyderabad?',
+    a: 'We handle all home and commercial woodwork: custom furniture, modular kitchens, wardrobes, TV units, pooja units, wooden doors and windows, shelves, partitions, polishing and furniture repairs.',
+  },
+  {
+    q: 'How much do carpenter services cost?',
+    a: 'Cost depends on the size of the job, the materials and the finish you choose. After a site visit we give a fixed, itemised quote, so you know the full price before any work begins.',
+  },
+  {
+    q: 'Which materials do your carpenters use?',
+    a: 'We work with BWP and BWR plywood, HDHMR, MDF and solid wood, finished in laminate, acrylic, veneer, PU or duco. We help you pick the right material for the room and your budget.',
+  },
+  {
+    q: 'Do you take small carpentry repairs?',
+    a: 'Yes. Loose hinges, broken drawers, stuck doors, new locks and handles: no job is too small. Message us on WhatsApp with a photo and we will tell you what it needs.',
+  },
+  {
+    q: 'How long does a wardrobe or kitchen take to make?',
+    a: 'Most wardrobes and modular kitchens are made and installed in 2–4 weeks after the design and quote are approved. Small repairs are usually finished in a single visit.',
+  },
+  {
+    q: 'Which areas of Hyderabad do you cover?',
+    a: 'We are based in Kistareddypet, Patancheru and work across Hyderabad, including Ameenpur, Bachupally, Miyapur, Chandanagar, BHEL, Lingampally, Kukatpally, Kondapur, Gachibowli, Hitech City and Sangareddy.',
+  },
+]
+
 export const NAV = [
   { to: '/', label: 'Home' },
   { to: '/services', label: 'Services' },
+  { to: '/carpenter-works', label: 'Carpenter Works' },
   { to: '/projects', label: 'Projects' },
   { to: '/process', label: 'Process' },
   { to: '/contact', label: 'Contact' },

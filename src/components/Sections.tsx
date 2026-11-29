@@ -177,10 +177,10 @@ export function ServiceCards() {
 
 /* ---------- process steps ---------- */
 
-export function ProcessSteps() {
+export function ProcessSteps({ steps = process }: { steps?: { step: string; title: string; text: string }[] }) {
   return (
     <ol className="process__list">
-      {process.map((p, i) => (
+      {steps.map((p, i) => (
         <li key={p.step} className="reveal" style={{ transitionDelay: `${i * 80}ms` }}>
           <span className="process__step">{p.step}</span>
           <h3>{p.title}</h3>
@@ -188,6 +188,36 @@ export function ProcessSteps() {
         </li>
       ))}
     </ol>
+  )
+}
+
+/* ---------- FAQ accordion ---------- */
+
+export function FaqList({ items }: { items: { q: string; a: string }[] }) {
+  const [open, setOpen] = useState(0)
+  return (
+    <div className="faq reveal">
+      {items.map((f, i) => {
+        const isOpen = open === i
+        return (
+          <div key={f.q} className={`faq__item ${isOpen ? 'faq__item--open' : ''}`}>
+            <button
+              id={`faq-q-${i}`}
+              aria-expanded={isOpen}
+              aria-controls={`faq-a-${i}`}
+              onClick={() => setOpen(isOpen ? -1 : i)}
+            >
+              <span className="faq__num">{String(i + 1).padStart(2, '0')}</span>
+              <span className="faq__q">{f.q}</span>
+              <span className="faq__icon" aria-hidden="true" />
+            </button>
+            <div className="faq__answer" id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`}>
+              <p>{f.a}</p>
+            </div>
+          </div>
+        )
+      })}
+    </div>
   )
 }
 
@@ -356,6 +386,7 @@ export function ContactForm() {
             <option>Wardrobes & storage</option>
             <option>Commercial / office</option>
             <option>Renovation</option>
+            <option>Carpenter works</option>
           </select>
         </label>
         <label>

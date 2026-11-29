@@ -1,6 +1,5 @@
-import { useState } from 'react'
 import Icon from '../components/Icon'
-import { PageHero, ProcessSteps, SectionHead } from '../components/Sections'
+import { FaqList, PageHero, ProcessSteps, SectionHead } from '../components/Sections'
 import { CONTACT, faqs } from '../data'
 
 const promises = [
@@ -11,8 +10,6 @@ const promises = [
 ]
 
 export default function Process() {
-  const [open, setOpen] = useState(0)
-
   return (
     <>
       <PageHero
@@ -70,28 +67,7 @@ export default function Process() {
             </div>
           </aside>
 
-          <div className="faq reveal">
-            {faqs.map((f, i) => {
-              const isOpen = open === i
-              return (
-                <div key={f.q} className={`faq__item ${isOpen ? 'faq__item--open' : ''}`}>
-                  <button
-                    id={`faq-q-${i}`}
-                    aria-expanded={isOpen}
-                    aria-controls={`faq-a-${i}`}
-                    onClick={() => setOpen(isOpen ? -1 : i)}
-                  >
-                    <span className="faq__num">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="faq__q">{f.q}</span>
-                    <span className="faq__icon" aria-hidden="true" />
-                  </button>
-                  <div className="faq__answer" id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`}>
-                    <p>{f.a}</p>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
+          <FaqList items={faqs} />
         </div>
       </section>
 

@@ -1,6 +1,7 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [{ "source": "/carpenter-work", "destination": "/carpenter-works", "permanent": true }],
   "headers": [
     {
       "source": "/assets/(.*)",

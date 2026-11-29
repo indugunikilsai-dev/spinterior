@@ -48,6 +48,16 @@ export default function Home() {
                 View our work
               </Link>
             </div>
+            <Link to="/carpenter-works" className="hero__service">
+              <span className="hero__service-icon">
+                <Icon name="saw" size={18} />
+              </span>
+              <span>
+                <small>Need a carpenter?</small>
+                Explore our carpenter works
+              </span>
+              <Icon name="arrow" size={18} />
+            </Link>
           </div>
 
           <div className="hero__media">
